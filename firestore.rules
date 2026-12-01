@@ -1,0 +1,242 @@
+rules_version = '2';
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // 1. Global Safety Net (Default-Deny)
+    match /{document=**} {
+      allow read, write: if false;
+    }
+
+    // 3. Global Hardened Primitives
+    function incoming() {
+      return request.resource.data;
+    }
+
+    function existing() {
+      return resource.data;
+    }
+
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function isVerifiedUser() {
+      return isSignedIn() && request.auth.token.email_verified == true;
+    }
+
+    function isValidId(id) {
+      return id is string && id.size() >= 1 && id.size() <= 128 && id.matches('^[a-zA-Z0-9_\\-]+$');
+    }
+
+    function isBootstrappedAdmin() {
+      return isVerifiedUser() && request.auth.token.email == 'abdurrahmanharbo@gmail.com';
+    }
+
+    function isAdmin() {
+      return isBootstrappedAdmin() || (
+        isVerifiedUser() &&
+        exists(/databases/$(database)/documents/admins/$(request.auth.uid))
+      );
+    }
+
+    function isValidAdminAccount(data) {
+      return data.keys().hasAll(['uid', 'email', 'role', 'createdAt']) &&
+        data.keys().hasOnly(['uid', 'email', 'role', 'createdAt']) &&
+        isValidId(data.uid) &&
+        data.email is string && data.email.size() >= 3 && data.email.size() <= 255 &&
+        data.role == 'admin' &&
+        data.createdAt is timestamp;
+    }
+
+    function isValidDocType(docType) {
+      return docType in [
+        'primary_certificate',
+        'ssce_certificate',
+        'passport',
+        'national_id'
+      ];
+    }
+
+    function isValidMimeType(mime) {
+      return mime in [
+        'application/pdf',
+        'image/jpeg',
+        'image/jpg',
+        'image/png',
+        'image/webp'
+      ];
+    }
+
+    function isValidStudentDocument(data) {
+      return data.keys().hasAll([
+          'studentId',
+          'matricNo',
+          'studentName',
+          'docType',
+          'fileName',
+          'mimeType',
+          'sizeBytes',
+          'storagePath',
+          'downloadUrl',
+          'ownerUid',
+          'createdAt'
+        ]) &&
+        data.keys().hasOnly([
+          'studentId',
+          'matricNo',
+          'studentName',
+          'docType',
+          'fileName',
+          'mimeType',
+          'sizeBytes',
+          'storagePath',
+          'downloadUrl',
+          'ownerUid',
+          'createdAt',
+          'updatedAt'
+        ]) &&
+        isValidId(data.studentId) &&
+        data.matricNo is string && data.matricNo.size() >= 3 && data.matricNo.size() <= 64 &&
+        data.studentName is string && data.studentName.size() >= 2 && data.studentName.size() <= 160 &&
+        data.docType is string && isValidDocType(data.docType) &&
+        data.fileName is string && data.fileName.size() >= 1 && data.fileName.size() <= 255 &&
+        data.mimeType is string && data.mimeType.size() >= 3 && data.mimeType.size() <= 120 &&
+        isValidMimeType(data.mimeType) &&
+        data.sizeBytes is int && data.sizeBytes > 0 && data.sizeBytes <= 10485760 &&
+        data.storagePath is string && data.storagePath.size() >= 1 && data.storagePath.size() <= 512 &&
+        data.downloadUrl is string && data.downloadUrl.size() >= 8 && data.downloadUrl.size() <= 2048 &&
+        data.downloadUrl.matches('^https://.*') &&
+        isValidId(data.ownerUid) &&
+        data.ownerUid == request.auth.uid &&
+        data.createdAt is timestamp;
+    }
+
+    function isValidAuditActorRole(role) {
+      return role in ['Owner', 'HOD', 'Lecturer', 'Student', 'System'];
+    }
+
+    function isValidAuditCategory(cat) {
+      return cat in ['Registration', 'Results', 'Accounts', 'Payments', 'Curriculum', 'System'];
+    }
+
+    function isValidAuditSeverity(sev) {
+      return sev in ['info', 'warning', 'critical'];
+    }
+
+    function isValidAuditLog(data) {
+      return data.keys().hasAll([
+          'id',
+          'timestamp',
+          'actorRole',
+          'actorName',
+          'actorIdentifier',
+          'actionType',
+          'category',
+          'targetLabel',
+          'details',
+          'severity',
+          'ownerUid',
+          'createdAt'
+        ]) &&
+        data.keys().hasOnly([
+          'id',
+          'timestamp',
+          'actorRole',
+          'actorName',
+          'actorIdentifier',
+          'actionType',
+          'category',
+          'targetLabel',
+          'details',
+          'severity',
+          'ownerUid',
+          'createdAt'
+        ]) &&
+        isValidId(data.id) &&
+        data.timestamp is string && data.timestamp.size() >= 4 && data.timestamp.size() <= 64 &&
+        data.actorRole is string && isValidAuditActorRole(data.actorRole) &&
+        data.actorName is string && data.actorName.size() >= 1 && data.actorName.size() <= 160 &&
+        data.actorIdentifier is string && data.actorIdentifier.size() >= 1 && data.actorIdentifier.size() <= 160 &&
+        data.actionType is string && data.actionType.size() >= 2 && data.actionType.size() <= 80 &&
+        data.category is string && isValidAuditCategory(data.category) &&
+        data.targetLabel is string && data.targetLabel.size() >= 1 && data.targetLabel.size() <= 200 &&
+        data.details is string && data.details.size() >= 1 && data.details.size() <= 600 &&
+        data.severity is string && isValidAuditSeverity(data.severity) &&
+        isValidId(data.ownerUid) &&
+        data.ownerUid == request.auth.uid &&
+        data.createdAt is timestamp;
+    }
+
+    // Admins Collection
+    match /admins/{adminId} {
+      allow get: if isValidId(adminId) && (isAdmin() || (isVerifiedUser() && request.auth.uid == adminId));
+      allow list: if isBootstrappedAdmin();
+      allow create: if isValidId(adminId) &&
+        isAdmin() &&
+        isValidAdminAccount(incoming()) &&
+        incoming().uid == adminId &&
+        incoming().createdAt == request.time;
+      allow update: if isValidId(adminId) &&
+        isAdmin() &&
+        isValidAdminAccount(incoming()) &&
+        incoming().uid == existing().uid &&
+        incoming().createdAt == existing().createdAt &&
+        incoming().diff(existing()).affectedKeys().hasOnly(['email', 'role']);
+      allow delete: if isValidId(adminId) && isAdmin();
+    }
+
+    // Student Registration Documents Metadata Collection
+    match /studentDocuments/{docId} {
+      allow get: if isValidId(docId) && isVerifiedUser() && (
+        existing().ownerUid == request.auth.uid || isAdmin()
+      );
+      allow list: if isVerifiedUser() && (
+        existing().ownerUid == request.auth.uid || isBootstrappedAdmin()
+      );
+      allow create: if isValidId(docId) &&
+        isVerifiedUser() &&
+        isValidStudentDocument(incoming()) &&
+        incoming().createdAt == request.time &&
+        !('updatedAt' in incoming());
+      allow update: if isValidId(docId) &&
+        isVerifiedUser() &&
+        isValidStudentDocument(incoming()) &&
+        incoming().ownerUid == existing().ownerUid &&
+        incoming().studentId == existing().studentId &&
+        incoming().docType == existing().docType &&
+        incoming().createdAt == existing().createdAt &&
+        'updatedAt' in incoming() &&
+        incoming().updatedAt == request.time &&
+        incoming().diff(existing()).affectedKeys().hasOnly([
+          'fileName',
+          'mimeType',
+          'sizeBytes',
+          'storagePath',
+          'downloadUrl',
+          'updatedAt'
+        ]) && (
+          existing().ownerUid == request.auth.uid || isAdmin()
+        );
+      allow delete: if isValidId(docId) && isVerifiedUser() && (
+        existing().ownerUid == request.auth.uid || isAdmin()
+      );
+    }
+
+    // System Audit Log Collection (Append-only for users, full audit visibility for admin)
+    match /auditLogs/{logId} {
+      allow get: if isValidId(logId) && isVerifiedUser() && (
+        existing().ownerUid == request.auth.uid || isAdmin()
+      );
+      allow list: if isVerifiedUser() && (
+        existing().ownerUid == request.auth.uid || isBootstrappedAdmin()
+      );
+      allow create: if isValidId(logId) &&
+        isVerifiedUser() &&
+        isValidAuditLog(incoming()) &&
+        incoming().id == logId &&
+        incoming().createdAt == request.time;
+      allow update: if false;
+      allow delete: if isValidId(logId) && isAdmin();
+    }
+  }
+}

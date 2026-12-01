@@ -1,0 +1,706 @@
+DESIGN AND IMPLEMENTATION OF STUDENT RESULT MANAGEMENT SYSTEM: A CASE STUDY OF WELLSPRING UNIVERSITY
+BY
+ABDURRAHMAN ADAMU
+23/SCC/COM/0020
+
+A PROJECT RESEARCH WORK SUBMITTED TO THE DEPARTMENT OF COMPUTER SCIENCE
+SCHOOL OF UNDER GRADUATE
+JIGAWA STATE UNIVERSITY OF MEDICAL AND ALIED 
+HEALTH SCIENCE MAJIA
+IN PARTIAL FULFILLMENT OF THE REQUIREMENT FOR THE AWARD OF UNIVERSITY
+COMPUTER SCIENCE
+
+NOVEMBER 2026
+Certification
+This is to certify that this project work was carried out by ABDURRAHMAN ADAMU with Matric no 23/SCC/COM/0020, under the supervision of Dr. Alhassan Adamu for the award of Postgraduate diploma (PGD) Degree in Computer Science in the Department of Computer Science, Jigawa State University of Medical and Allied Health Science Majia.
+
+..................................................................	                       		 …………………………
+	Student 									Date
+
+…..............................................................				……………………
+	Name of Ssupervisor							Date
+	Project Ssupervisor
+
+
+ Approval Page
+This is to certify that the project titled’’ Design and Implementation of Student Result Management System
+was approved in the Department of Computer Science, Jigawa State University of Medical and Allied Health Science Majia for the award of Bachelor (B.Sc.) Degree in Computer Science. 
+
+………………………………………				………………………………..
+		Name of supervisorr				         
+		(Project Supervisor)			    				DATE
+
+…………………………………					………………………………..
+	Name of HOD						
+		(HOD)									DATE
+
+
+
+
+
+
+
+ Dedication
+This project is dedicated to God almighty for the strength, aspiration, love and grace He gave me throughout the period of the project research work.
+
+
+
+
+
+
+
+
+
+
+
+
+ Acknowledgement
+My profound gratitude goes to the almighty God for his grace, love and mercies upon my life throughout my study in Jigawa State University of Medical and Allied Health Science Majia.
+My sincere appreciation goes to my project supervisors Dr. Alhassan Adamu for their valuable assistance and advice towards the successful completion of the project work.
+I would also like to express my gratitude to my lecturers Dr. Isah Muhammad for their kind support and encouragement which helped me in completing this program.
+My profound gratitude goes to my incredible parents (Dr. Isah Muhammad and Dr. Ibrahim Babangida Babura), my brothers, Okpako Emmanuel, Apst. Godwin Otaoghene, and my sisters, Okpako Evelyn, Okpako Precious. I say a big thank you for your love and support. 
+Finally, to the entire PGD students of Computer Science Department, Jigawa State University of Medical and Allied Health Science Majia thank you all for being there for me in one way or another. God bless you. 
+ 
+
+
+
+
+
+Abstract
+In this project, an automated platform for managing result of all categories of students in a seamless and interactive manner is presented. The system was developed using Python, Django, CSS, HTML, MYSQL and was hosted locally using Django web server. The software development methodology adopted is a Prototyping Model. The data used were obtained from the Department of Computer Science, Wellspring University. Functional decomposition of the system and its key modules are provided to explain the major functionalities proffered by the system. Also, use case diagram is presented to show the different categories of the system users and the various functionalities associated with the different system users. Screen shots of various system functionalities are presented from the test run of the functional system.  
+
+
+
+
+
+
+
+
+Table of Content
+Certification	2
+Approval Page	3
+Dedication	4
+Acknowledgement	5
+Abstract	6
+Table of Content	7
+List of Figures	11
+Chapter One	13
+Introduction	13
+1.1 Background to the Study	13
+1.2    Statement of the Problem	15
+1.3 Aim And Objectives	16
+1.4 Scopes	16
+1.5 Significance of the Study	16
+1.6   Definition of Terms	17
+Chapter Two	18
+Literature Review	18
+2.1 Introduction	18
+2.2  Student result Management System Strategy	18
+2.2.1 student result management system for Lecturers and HODs	18
+2.2.2 student result management system for Student	19
+2.2.3 Student result management system for Parent	19
+2.3 Technologies used in My School	19
+2.4 Related Work	21
+2.4.1 FeKara	21
+2.4.2 School Time	21
+2.4.3 Fedena	22
+2.4.4 Ascend SMS	23
+2.4.5 School Tool	23
+2.5 Comparison between SRMS and the related systems	24
+2.6 Conclusion	25
+Chapter Three	26
+System Analysis And Research Methodology	26
+3.1  Analysis of the Existing System	26
+3.2 Problem of the Existing System	27
+3.3 Research Methodology	27
+3.3.1 Advantages of Prototyping	28
+3.3.2 Reason of using Prototype Model	28
+3.4 Objective of the Proposed System	29
+3.5 System Design	30
+3.5.1 Introduction	30
+3.5.2 Uml Representation	35
+3.5.3 System Flowchart	36
+3.6 System Requirement	36
+3.6.1 Hardware Requirement	36
+3.6.2 Software Requirement	36
+Chapter Four	37
+System Implementation Presentation And Analysis Of Result	37
+4.1 System Implementation	37
+4.1.1 Introduction	37
+4.1.2 Analyze Phase	37
+4.1.3 Build A Prototype.	37
+4.1.4 Programming Tool	37
+4.2 Development And Testing Of Program	38
+4.2.1 Design Phase	38
+4.2.2 Database Schema	38
+4.2.3 Implementation Phase	39
+4.2.4 User Interfaces	40
+4.2.5. Admin Interface	41
+4.2.6 HOD Interface	41
+4.2.6 Student Interface	44
+4.3 TESTING OF PROGRAM	46
+4.3.1 Introduction	46
+4.3.2 Performance Testing	46
+4.3.3 Functionality Testing	47
+Chapter Five	48
+Summary, Conclusion And Reference	48
+5.1 Summary	48
+5.2 Conclusion	48
+REFERENCE:	49
+
+
+ List of Figures
+Figure 1: Prototype Model Process. ................................................................................................26
+Figure 2: Diagram representation of propose system design...........................................................32
+Figure 3: Use case representation of relationship between Actors and Use case .............................33 
+Figure 4: Flowchart representation of the system.............................................................................34
+Figure 5: Diagram of the Database Schema......................................................................................37
+Figure 6: The implementation Activities…….……………….…………………..………………...38
+Figure 7: Admin and student homepage ..........................................................................................39
+Figure 8: Admin user interface.........................................................................................................39 
+Figure 9: HOD Dashboard interface.................................................................................................40
+Figure 9.1: Add Student classes.......................................................................................................40
+Figure 9.2 : Manage Students  Subjects.............................................................................................41 
+Figure 9.3 : Add Students .................................................................................................................41
+Figure 9.4 :  Add students Results.....................................................................................................42 
+Figure 9.5: Manage Students Results ................................................................................................42 
+Figure 10 : Student User Interface.....................................................................................................43 
+Figure 10.1: Student results checking Portal.....................................................................................43
+Figure 10.2: Student Result Sheet.....................................................................................................44 
+Figure 10.3: Student Results PDF.....................................................................................................44
+
+
+ Chapter One
+Introduction
+1.1 Background to the Study
+As universities in developing countries like Nigeria embrace information and communication technologies, they employ it in transforming their record keeping and information management operations. Particularly, students result management system (SRMS) is one of the key information systems that readily attracts the attention of most universities (Eludire, 2011 & Añulika, et al. 2014). While the universities in the developed countries already have well established students result management systems, their counterparts in the developing countries are having series of ad hoc and standalone result management systems that provide only some basic elements of students result management system.  Equally, majority of the students SRMS do not have web interfaces and others do not integrate well with the other university-wide information system. The major challenge is that the universities outsource the development of such SRMS without proper understanding of the essential functionalities and compatibility issues the RMS should afford to the university (Nikam, 2011. & Ghatge, 2016).  
+In this paper, a sample student SRMS design is presented. In the system, the department of computer science in Wellspring university is used as a case study. A detailed functional decomposition of the system is presented along with use case diagram. Also, the prototyping software development method (Chakraborty, 2015) used in the system development is presented. Such development approach will afford the system stakeholders in the university to participate effectively in the design process even when the software is outsourced.  Finally, numerous screenshots of the developed student SRMS are presented to further demonstrate the possible interface features the need to be built into such SRMS.  
+The design of this system is web-based type, so the user also can directly use the system by connect to internet. The users of this system are given to three groups, which are HOD, Lecturer and Student. The functions of the HOD and lecturers are read, write and edit, while the student functions are only read. Through this system, lecturers and HOD can manage all student data and information and the students also can easily know their performance. Through this Web Service, HOD and lecturers, can send the exam result to children’s parents in pdf files, so the parents can know the performances of the children. 
+This new system will address the current system challenges and improve the student management system of the school and efficiency of the job.
+Student Result Management System (SRMS) is software which is helpful for students as well as the university authorities. In the current system all the Results are done manually and through Microsoft excel application. It is very time consuming and not redundant; students and parents can access their result out the university environment. 
+There are mainly 5 modules in this software
+a)	User module
+b)	Student Module
+c)	Subject Module
+d)	Course Module
+e)	Result Module
+In this Software we can register as a user and the user has two types, HOD and Lecturers.  The HOD and Lecture have the power to add new student records, manage student records, can edit and delete a student record. They can add a course, manage a course, add subjects and manage subjects, add exams scores. The students can view their results and also print it out in pdf files.
+1.2    Statement of the Problem
+Using manual system to manage the students’ exams records is time consuming and redundant for H.O.D and lectures. The student exam records might have the possibility of missing or destroyed in the cases of accident or fire out breaks. It more efficient and less damage risk to manage students’ results records online, in the current system management of all the students’ records are done online excepts results records.  In the current exam records system, the lecturers and H.O.Ds uses standalone applications (Microsoft excels) for student exams records, these records are sent to all lecturers to manually input their student exam result scores, the students can’t view their results on their convenient locations, they have to call the lecturers, HOD or course rep, to know their results and the system also does not have the communicate platform for the lecturers to communicate with the parents. This will cause the interaction between lecturers and parents to be limited. Parents can’t know the academic performance of their children because they don’t have access to children results except the student shows them the result spread sheet copy.
+Every student learning ability is different, some learn faster and have good grades, while some learn slower and have poor grades, The lecturers need to know every student results and know which subject the student is having difficulty in comprehending, but in the current system the results are recorded in papers, it will become hard for a lecturer to know the performance of the student if not through data or graphic that is stored and access centrally.
+1.3 Aim and Objectives
+The aim of the project is to design an automated online web student result management system in order to fulfil this aim, the following objectives will be considered
+a)	To design and develop a Student Result Management System for University.
+a)	To include the functions of the lecturers able to update student academic performance 
+b)	To sends students results to their parents through pdf.
+c)	To include functions of student able to view their exams result scores 
+1.4 Scopes
+The main focus of this project is for university and the target is the HOD, lecturers and students. The scope of the students per semester. Student Management System is a prototype system and the content is using dummy data. Device that used in this project are a set of computer and mobile phone. Computer is a local server that runs the system and database. Mobile Phone is a device that used to view and download exams result pdf files.
+Tools that used to build the interfaces and the database are Python, Django, HTML, CSS, JavaScript and MYSQL Database.
+1.5 Significance of the Study
+The importance of university education lies in the fact that the children of today will become adult citizens of tomorrow. The growth and future of our country highly depends upon the quality of the present university education system. And in a good school the chief objective is to stimulate interest and curiosity in the students and provide all possible facilities for head of department (HOD), lecturers and  students to achieve the desired goals.  The student result management system helps to eliminate   manual process of grading, results display to students and parents, it makes academic process faster and smoother for HOD and lecturers. and academic records can be access digitally and can also be stored digitally to meet up with 21 century educational standard.
+1.6   Definition of Terms
+ SRMS:  A Student Result Management System is an application system that manage student results, exams records, subject data, student data and class data.
+HOD:  Department heads take charge of departments. They monitor, lead, train, and manage staff. They may also conduct research and set goals. Department heads ensure that overall day-to-day operations run smoothly.
+
+
+
+
+
+
+
+ Chapter Two
+Literature Review
+2.1 Introduction 
+This chapter identify the concepts of student result management system, HOD, lecturers and students. Also review the related works with it. 
+2.2 Student result Management System Strategy 
+Student Result management system is a complete university information management solution. Today’s schools need to manage more information than ever before. Without a solid  internal infrastructure for lecturers, HODS and departments to share data, critical school and student information can be lost, or worse leading to  a host of problems that can effect of a school's image and endurance. To  remain competitive, school needs a simple solution that can run individual  function, connect their entire operation, use the web as a key communication tool and simplify day to day operational responsibilities, giving lecturers more  time with students. (Hawthorne, 2005).
+My student result management system automates various scheduling activities of school and optimizes  the use of premium resources. Concerned authorities can now easily and  seamlessly use the system to create timetables, result sheet otherwise a time consuming  and tedious task. (Bennett, 2000). 
+2.2.1 student result management system for Lecturers and HODs
+a.	Complete marks/grade management  
+b.	Interact with parents efficiently and effectively. 
+c.	Add courses
+d.	Manage courses
+e.	Add subjects
+f.	Manage subjects 
+g.	Add subject combinations
+h.	Add students
+i.	Manage students
+j.	Assign subject and courses to students
+k.	Add exams results records 
+2.2.2 student result management system for Student 
+a.	Real time exposure for better learning. 
+b.	Search results by student Matric no
+c.	View results 
+d.	Print or save as pdf result sheet
+2.2.3 Student result management system for Parent 
+a.	Get latest updates about school through image Gallery, News etc. 
+b.	Get connected with schools effectively and easily  
+c.	Interact with teachers through messaging system. 
+d.	View child results throw the student matric no
+e.	Print or save result as pdf file.
+2.3 Technologies used in My School  
+HTML: Is the standard markup language used to create web pages. Web browsers can read HTML files and render them into visible or audible web pages.  HTML elements form the building blocks of all websites. HTML allows images and objects to be embedded and can be used to create interactive  forms. It provides a means to create structured documents by denoting  structural semantics for text such as headings, paragraphs, lists, links, quotes  and other items. 
+CSS: Is a Web page derived from multiple sources with a defined order of  precedence where the definitions of any style element conflict. The  Cascading Style Sheet, level 1recommendation from the World Wide Web  Consortium (W3C), which is implemented in the latest versions of the  Netscape and Microsoft Web browsers, specifies the possible style sheets or  statements that may determine how a given element is presented in a Web page. And describes how HTML elements are to be displayed on screen,  paper, or in other media.
+Python: Python is a high-level, general-purpose programming language. Its design philosophy emphasizes code readability with the use of significant indentation. Python is dynamically-typed and garbage-collected. It supports multiple programming paradigms, including structured, object-oriented and functional programming.
+Django: Django is a high-level Python web framework that enables rapid development of secure and maintainable websites. Built by experienced developers, Django takes care of much of the hassle of web development, so you can focus on writing your app without needing to reinvent the wheel. It is free and open source, has a thriving and active community, great documentation, and many options for free and paid-for support.
+MySQL Database: MySQL is the world's most popular open source database. With its proven  performance, reliability and ease-of-use, MySQL has become the leading  database choice for web-based applications, used by high profile web  properties including Facebook, Twitter, YouTube, Yahoo! and many more. 
+2.4 Related Work 
+2.4.1 FeKara 
+FeKara, just like School Time, is an all-around school admin powerhouse, so  long as you are running an operation with 50 students or less. (Nikam, 2011)
+Advantages: 
+FeKara is a clean and modern school administration and management software option which covers everything from exams and assignments to  budgeting and internal messaging for all staff. FeKara even includes a mobile app which can work on all tablets and smart phones for convenient  on-the-go use. (Nikam, 2011)
+Disadvantages: 
+Similar to School Time, FeKara is limited by the amount of students,  bandwidth, and storage which can be managed on the free version of its  software. A $10 per month upgrade to premium gives you further options,  including per student pricing model, increased bandwidth, and additional  data storage with all of the previously mentioned features. (Nikam, 2011)
+2.4.2 School Time 
+For a smaller school, such as a private elementary or preschool with 50  students or less, the free version of School result may be just what you are  looking for. (Nikam, 2011)
+ Advantages: 
+No financial obligations or credit cards are required for the free version of  the program and it never expires. Features include board management, grading systems, library databases, exam management, transportation, attendance, and even dormitory management. (Nikam, 2011)
+ Disadvantages: 
+The most obvious disadvantage would have to be the limit on the amount of  students that can be accounted for in the free version of School Time. Of  course this issue can be solved by upgrading to the not-so-free versions of  School Time, but doing so would negate the “free and open source” solution  you were looking for. So, as long as your school falls at or below 50  students, School Time can be a fit for you. (Nikam, 2011)
+2.4.3 Fedena 
+Is an open-source school administration software that largely focuses on  handling records. (Simonsen, 2012)
+Advantages: 
+Fedena offers unlimited administration and student logins to use their  system, along with unlimited courses and batches. The system was developed using Ruby on Rails, so schools can easily customize the code to  their school’s needs. The system includes human resources, a calendar,  financial management, examination management, and student/parent logins. (Simonsen, 2012)
+Disadvantages: 
+Fedena is the free version of another school administration software of the  same name. When comparing the free version to the paid version, it becomes  clear that the open-source version is lacking in a number of features,  including inventory, custom reports, registration, and discipline. (Simonsen, 2012)
+2.4.4 Ascend SMS 
+Ascend SMS is an entirely free full-program school administration software  made for Catholic and Independent schools. Ascend SMS proudly notes,  Ascends SMS does not believe schools should have to pay exorbitant prices  for something they fundamentally need to make their school work. (Simonsen, 2012)
+ Advantages: 
+Ascend SMS offers a complete package. From offering a health management  system for the school nurse to a mobile app for parents to a simple discipline  reporting system, Ascend SMS offers more than many paid school  administration software options. Headmasters will be particularly attracted  to their heavy reporting feature, which quickly provides information on  ACR, school vitality, student performance, and more. (Simonsen, 2012)
+Disadvantages: 
+Ascend SMS is only free to Catholic and Independent schools. Ascend SMS  also limits the number of schools that it adds to its system each year. (Simonsen, 2012)
+2.4.5 School Tool 
+School Tool is a cloud-based open-source school administration software  made for schools in the developing world. (Simonsen, 2012)
+Advantages: 
+
+SchoolTool has a ton of features that largely appeal to teachers. It provides  educators with what they need to run their classrooms (grade books, skill  assessment documents, class attendance sheets, and daily participation  journals), strong organization features (including a calendar that plugs in  with popular calendar applications like Google Calendar), and a great report  card generator. SchoolTool was made with Python, is largely secure, and is  run on Linux Ubuntu. (Simonsen, 2012)
+ Disadvantages: 
+SchoolTool is a great starting software for smaller schools, but it isn’t an all inclusive piece of software. For example, schools will have to find other  applications to do human resources, reporting, and financial management.  School Tool is far more a tool for teachers than it is for headmasters. (Simonsen, 2012). 
+2.5 Comparison between SRMS and the related systems 
+Table 2.1: Comparison between related Works.
+Features	SRMS 	Fekara	School  Time 	Fedena	Ascend  SMS 	SchoolTool
+Support Large System 	√ 	X 	X 	√ 	X 	X
+Support Mobile  work	√ 	√ 	√ 	X 	√ 	√
+Cover Everything 	√ 	√ 	X 	X 	X 	√
+Free Version 	√ 	√ 	√ 	√ 	√ 	X
+2.6 Conclusion 
+We have identified the concepts of our system and the technologies that  have been used with student result Management System. Also the related systems and their  advantages and disadvantages , and a comparison between our system and  the other systems. 
+
+ Chapter Three
+System Analysis and Research Methodology
+3.1 Analysis of the Existing System
+System Analysis is a detailed study of the various operations performed by a system and their relationships within and outside of the system. Here the key question is “What are all the problems existing in the present system”, “What must be done to solve the problem”, system Analysis begins when a user or manager begins a study of the program using existing system.
+During analysis, data are collected on the various files, decision points and transactions handled by the present system. The commonly used tools in the system are Data Flow Diagram, interviews, oral questioning etc. Training, experience and common sense are required for collection of relevant information needed to develop the system. The success of the system depends largely on how clearly the problem is defined, thoroughly investigated and properly carried out through the choice of solution. A good analysis model should not only provide the mechanisms of the problem understanding but also the frame work of the solution. Thus, it should be studied thoroughly by collecting data about the system. Then the proposed system should be analyzed thoroughly in accordance with the needs.
+System analysis can be categorized into four parts.
+a.	System planning 
+b.	initial investigation Information Gathering
+c.	Applying analysis tools for structured analysis Feasibility study
+d.	Cost/ Benefit analysis.
+In the current system we need to keep a number of records related to the student Results , student details ,  marks and scores of students are entered manually. In this system only the lecturers, HODs or the school authority views the mark of the student and they enter the details of the student. This is time consuming and it cost more.
+3.2 Problem of the Existing System
+a.	System doesn’t have a digital platform for checking of student results.
+b.	Risk of mismanagement of student data.
+c.	Risk of student exams records been damaged or misplaced
+d.	Less Security.
+e.	No proper coordination between dissimilar Applications and Users.
+f.	Manual system needs man power a lot.
+g.	It is time consuming process for lecturers and HODs to Manually input student results on paper.
+h.	Cost intensive of printing of student copy of results
+3.3 Research Methodology 
+The framework in which software is designed, developed, and maintained is known as the Software Development Life Cycle (SDLC). It shows the steps, phases, milestones, and evolution of the software development process. There are many types of models used in software  design and development. Among them are the spiral models, rapid development model, Evolutionary model, waterfall model, prototyping  model, etc. (Chakraborty, 2015)
+Prototyping Model has been used to develop this application. The  Prototyping model is a technique for quickly building a function but  incomplete model of the information system. There are several kinds of  prototypes but they all intend to reduce risk by building a quick and dirty  replica or mockup of the intended system. It can be used to demonstrate  technical feasibility when the technical risk is high. It can also be used to  better understand and elicit user requirements. In either case, the goal is to  reduce risk and limit costs by increasing understanding of proposed solutions before committing more resources, (Chakraborty, 2015. & Thomas, 2012). as shown in figure 3.1.
+ 
+Figure 3.1  Prototype Model Process.
+3.3.1 Advantages of Prototyping 
+a.	Reduces development time. 
+b.	Reduces development costs. 
+c.	Requires user involvement. 
+d.	Developers receive quantifiable user feedback. 
+e.	Facilitate system implementation since users know what to expect. Results in higher user satisfaction. 
+f.	Exposes developers to potential future system enhancements.
+3.3.2 Reason of using Prototype Model 
+a.	Users are actively involved in the development. 
+b.	Since in this methodology a working model of the system is provided, the users get a better understanding of the system being developed. 
+c.	Errors can be detected much earlier. 
+d.	Quicker user feedback is available leading to better solutions. 
+e.	Missing functionality can be identified easily. 
+f.	Confusing or difficult functions can be identified, requirements validation, quick implementation of incomplete, but functional application.
+3.4 Objective of the Proposed System
+In the proposed system we have the provision for adding the details of the students by the HODS or lectures, thereby reducing the workload for the school authorities and the teaching staffs. Another advantage of the system is that it is very easy to edit the details of the student and delete a student when it found unnecessary. The marks of the student are added in the database and so students can also view the marks whenever they want.
+The proposed system has several advantages
+a.	User friendly interface
+b.	Fast access to database
+c.	Less error
+d.	More Storage Capacity
+e.	each facility
+f.	Look and Feel Environment
+g.	Quick transaction
+All the manual difficulties in managing the student details and exams records in the school or college have been rectified by implementing computerization.
+3.5 System Design
+3.5.1 Introduction
+System design is a process through which requirements are translated into a representation of software. Initially the representation depicts a holistic view of software. Subsequent refinement leads to a design representation that is very close to source code. Design is a place where quality fostered in software development. Design provides us with representation of software that can be assessed for quality; this is the only way that can accurately translate the customer requirements into finished software product or system. System design serves as the foundation for all software engineering and software maintenance steps that follow.
+We look the design process from three distinct perspectives:
+i.	Conceptual Design
+ii.	Logical Design
+iii.	Physical Design
+The higher view is the conceptual view, followed by the logical view and finally the physical view. In designing an application, we generally begin and end each phase in a sequentially order, although they may overlap one another along the way.
+3.5.1.1 Conceptual Design:
+Conceptual Design is the process of acquiring and evaluating, documenting and then validating what the user envisions to be the business relation. It identifies the user and business requirements of the application and leads to a business solution as seen by the user.
+All applications are built to solve business problems, and it is important to pay close attention to principle that the business need drives application development. At any point in the design process, the current state of the design should be directly traceable to a business problem and requirements.
+To achieve this conceptual design is driven by developing usage scenarios. These scenarios are a direct representation of the user's view of the solution to a specific business problem. A conceptual view places the emphasize on solving a business problem and deriving a solution that corresponds to the needs and requirements of the users. It is based on deriving the behavior of the solution with a primary emphasizes on the user. Beginning with an emphasis on the activities of the business rather than aspects of software development, underscores the fact that systems exist to serve the business. A strong focus on the user in the beginning of the project will help in maintaining a proper perspective throughput the development lifecycle.
+The conceptual design results in the first description of what the system does to solve the business problem articulated in the vision/scope document.
+3.5.1.2 Logical Design
+Logical Design derives business objects and their related services directly from these usage scenarios. The logical view of the solution provides a basis for evaluating different physical options. It also formalizes the solution for the project team.
+The idea of the application is that the system first emerges in logical design. Its boundaries and business objects and it contain the system definition. Logical design specifies the interfaces between the system and external entities, such as users and other systems. Within a system there may be a number of sub-systems, and these boundaries are also specified.
+Logical System Design consists of the following steps:
+i.	Input / Output Specifications
+ii.	File Specifications
+iii.	Processing Specifications
+Logical design should be technologically independent as possible, in order to separate system behavior issues from system implementation issues. Implementation constraints should only be considered only after the project team verifies that the essential behavior has been incorporated onto a logical design. This approach does not establish a technical direction until the system is well understood and documented.
+3.5.1.3 Physical Design
+The purpose of Physical Design is to translate the logical design into a solution that can be implemented effectively, according to performance, administration and development process requirements. This physical view should correctly implement the desired system behavior while meeting the constraints imposed by the technology.
+In Physical Design, the perspective shifts from an abstraction of system behavior to an implementation of the behavior. Whereas the logical design is largely technology independent, physical design is necessarily tied to chosen set of technologies, these being the hardware and software on which the application will run.
+The aim of physical design is to specify how to build portioned applications from software components. The interaction of these components through defined interfaces results in the desired behavior of the system as a whole. The rules for communicating between components are defined by interaction standards: what a component does and how it communicates are major considerations in physical design.
+Physical design consists of the following steps:
+1.	Design the physical media
+•	Specify input/output media.
+•	Design the database and specify backup procedures.
+•	Design physical information flow through the system.
+2.	Plan the system implementation
+•	Prepare a conversion schedule target date.
+•	Determine training procedure, courses and timetable.
+3.	Device a test and implementation plan.
+4.	Specify any new Hardware/Software usage.
+5.	Update benefits, costs, and conversion date and system constraints.
+ 
+Figure 3.2 Diagram respresntation of propose system design
+
+ 
+3.5.2 Uml Representation
+ 
+Figure 3.3 Use case Representations of the relationship between Actors and use case
+
+
+3.5.3 System Flowchart
+  
+Figure 3.4 flowchart representation of the system
+3.6 System Requirement
+3.6.1 Hardware Requirement
+Processor				Pentium ill 630MHz
+RAM					4GB to above
+Hard Disk				350GB to above
+Monitor				15" Color monitor
+Key Board				104 Keys
+3.6.2 Software Requirement
+Operating System	:  Windows 10 to above
+Language	: Python, Django
+Database	:  MYSQL 4.2
+Chapter Four
+System Implementation Presentation And Analysis Of Result
+4.1 System Implementation 
+4.1.1 Introduction 
+This chapter explains the design and implementation phases of the system. It  depicts the class diagram, ER diagram and database schema the System.  Moreover, the implementation phase combines the requirements, design  phase outputs, and process them using the appropriate technologies. 
+4.1.2 Analyze Phase 
+During the analyze phase, we determine the requirement of the project and  get in touch how we can improve the school's performance,  we  also determine how implement the school student results 's need's to help them to get  professional work. 
+4.1.3 Build A Prototype. 
+In this phase, the tools used in developing the prototype and the developed  system are described: 
+4.1.4 Programming Tool 
+The system are developed using web development techniques (HTML5,  CSS3, JavaScript, JQuery)  help us design the system layout such as login  form, tables, panels and colors, then implement UI/UX element's  as : 
+i.	Make the system ease to use. 
+ii.	Make the system ease to learn.
+iii.	Choose the website color's carefully to enhance user interfaces 
+Then, make the system dynamic using programming tools (Pythonv3.2, Djangov4.4, MYSQL  DBMS) it’s help us store the user's information in database and view it  through the WebPages using Django v4.4
+4.2 Development And Testing Of Program 
+4.2.1 Design Phase 
+During the design phase, the relationships between classes was designed and  analyzed using the class diagram. After that, the database schema was  developed to illustrate the mapping of the data. 
+4.2.2 Database Schema 
+A database schema is the skeleton structure that represents the logical view  of the entire database. It defines how the data is organized and how the  relations among them are associated. It formulates all the constraints that are  to be applied on the data. 
+The system has six database tables as shown below in Figure 7. Each table  contains an ID and several different attributes related to different functions  in the system.
+
+ 
+Figure 4.1 Diagram of the Database Schema
+ 
+
+
+4.2.3 Implementation Phase 
+After developing the databases of the system, the implementation phase  emerges and through this phase, several activities and techniques were used  to develop the website and mobile App, as shown in below. The development  of the website starts with designing the website structure using HTML5,  the style of the website was designed using CSS3, to enhanced  user interfaces and dynamic website were developed using JavaScript and  JQuery. the website contents and databases were managed through  the use of Pythonv.3 and  Djangov.4.4.
+
+
+
+
+
+Figure 4.2 The Implemintation Phase Activities.
+
+
+
+
+
+
+
+
+
+4.2.4 User Interfaces 
+ 
+Figure 4.3 Admin and Students Homepage, the homepage of the system, where users can log in as HOD or as Lecturers, students can also go to their result checking portal here 
+4.2.5. Admin Interface
+ 
+Figure 4.4 Admin user interface, where HOD or Lecturers login to the system dashboard 
+4.2.6 HOD Interface 
+ 
+Figure 4.5 HOD Dashboard interface, where HOD or Lecturers can perform multiple tasks shown above
+ 
+Figure 4.6 Add student Class interface, HOD and Lectures can Add students’ classes
+ Figure 4.7 Manage student subjects, HOD or lecturers can update and delete students’ subjects
+
+
+ 
+Figure 4.8 Add students, HOD and lecturers can Add students
+ 
+Figure 4.9 add student Result, HOD and Lectures can fill student results
+
+
+ 
+Figure 4.10 manage student result, HOD and lecturers can update and delete results
+4.2.6 Student Interface 
+ 
+Figure 4.11 Student user interface, where student can navigate to the student result checking portal
+
+ 
+Figure 4.12 Student result checking portal, where students can check results with their Matriculation No
+ 
+Figure 4.13 Student result Sheet, student Results
+
+ 
+Figure 4.14 student result in pdf, student can save results in pdf format
+4.3 TESTING OF PROGRAM 
+4.3.1 Introduction 
+Testing was carried out throughout the development process of the prototype software and debugging. There are two types of tests that was carried out in the process of the prototype development. these are mainly performance testing and functionality testing.
+4.3.2 Performance Testing 
+The website was tested on Firefox browser using an online tool called GTMetrix, which analyzes web pages according to different rules by giving  each rule a weigh, and then evaluate the score of each rule for the website.  The rules tested by this tool is indicated in Table below.
+
+
+Table 4.1: Rules used during the test of the website
+1. Make fewer HTTP requests 	2. Remove duplicate JavaScript and  CSS
+3. Use a CDN 	4. Configure ETags
+5. Avoid empty src or href 	6. Make AJAX cacheable
+7. Add Expires headers 	8. Use GET for AJAX requests
+9. Compress components with  GZip	10.Reduce the number of DOM  elements
+11.Put CSS at top 	12.Avoid HTTP 404 (Not Found) error
+13.Put JavaScript at bottom 	14.Reduce cookie size
+15.Avoid CSS expressions 	16.Use cookie-free domains
+17.Make JavaScript and CSS  external	18.Avoid AlphaImageLoader filter
+19.Reduce DNS lookups 	20.Do not scale images in HTML
+21.Minify JavaScript and CSS 	22.Make favicon small and cacheable
+23.Avoid URL redirects	
+
+
+4.3.3 Functionality Testing 
+All functions in the application, database connection, forms used to enter  data for submission, editing, getting or deleting information from users were  tested properly.
+
+
+
+
+
+Chapter Five
+Summary, Conclusion And Reference
+5.1 Summary
+The Student Result Management System using Wellspring University  is a web application which is capable of storing and maintaining different sections  of student results, keeping track of the students results in the database, managing the student subjects. It also allows student to print and save student result spread sheet in pdf files.
+The system was designed to capture all vital information needed to generate student results records. The system helps the HODs and lecturers  reduce most of the manual steps and organize data more efficiently. Many of the data entry tasks are automated and save a significant amount of time for users. It also provides a consistent interface to the application data that is enforced by referential integrity constraints specified in the database.
+Student Result Management System is developed using HTMLv.5 , CSSv.3 , JavaScript , jQuery as front end and Pythonv.3, Djangov.4.4 , MYSQLv.8.2  database in back end to computerize the process of management of student records. This project covers only the basic features required.
+5.2 Conclusion
+The software will manage the working of the modules efficiently. The interconnectivity among modules will reduce the time taken to perform different operational task. The software help to gather the basic information of student automatically, it helps both the students and the lecturers. The system is capable of storing all the details of  the student results from the time the students join the university   and also maintain their details in a dynamic order thereby eliminating the paper work and reducing the lecturers work loads. 
+Reference
+Añulika, E. A., Bala, E., & Nyap  C. D. (2014). Design and Implementation of  Result Processing System for Public Secondary Schools in Nigeria. International  Journal of Computer and Information Technology, 3(01), 120-127.  
+Ghatge, M. S. T., & Bhoite, S. D. (2016). Improving College Working Efficiency  Through Design and Development of A Computerized Information System  (CIS). International Journal of Scientific Research, 4(7), 521-524.  
+Bennett, K. H., & Rajlich, V. T. (2000, May). Software maintenance and  evolution: a roadmap. In Proceedings of the Conference on the Future of Software  Engineering (pp. 73-87). ACM.  
+Keil, M., Cule, P. E., Lyytinen, K., & Schmidt, R. C. (1998). A framework for  identifying software project risks. Communications of the ACM, 41(11), 76-83.  
+Simonsen, J., & Robertson, T. (Eds.). (2012). Routledge international handbook of  participatory design. Routledge.  
+Thomas, D. The Pragmatic Programmer: From Journeyman to Master 1st  Edition.
+
+
+
+
+
+Source Code
+Student Module views.py file.
+from django.shortcuts import render
+from django.views.generic import CreateView, ListView, UpdateView, DeleteView
+from django.contrib.auth.mixins import LoginRequiredMixin
+from .models import Subject, SubjectCombination
+from .forms import SubjectForm, SubjectCombinationForm
+from django.urls import reverse_lazy
+# Create your views here.
+
+
+class SubjectCreateView(LoginRequiredMixin, CreateView):
+    model = Subject
+    form_class = SubjectForm
+    
+    def get_context_data(self, **kwargs):
+        context = super(SubjectCreateView, self).get_context_data(**kwargs)
+        context['main_page_title'] = 'Subject Creation'
+        context['panel_name'] = 'Subjects'
+        context['panel_title'] = 'Add Subject'
+        return context
+
+class SubjectListView(LoginRequiredMixin, ListView):
+    model = Subject
+    field_list = [
+        'Subject Name', 'Subject Code', 'Creation Date', 'Last Updated'
+    ]
+    def get_context_data(self, **kwargs):
+        context = super().get_context_data(**kwargs)
+        context['main_page_title'] = 'Manage Subjects'
+        context['panel_name']   =   'Subjects'
+        context['panel_title']  =   'View Subjects Info'
+        context['field_list']   =   self.field_list
+        return context
+
+class SubjectUpdateView(LoginRequiredMixin,UpdateView):
+    model = Subject
+    template_name_suffix = '_form'
+    form_class = SubjectForm
+    success_url = reverse_lazy('subjects:subject_list')
+
+class SubjectDeleteView(LoginRequiredMixin, DeleteView):
+    model = Subject
+    template_name_suffix = '_delete'
+    success_url = reverse_lazy('subjects:subject_list')
+
+    
+    def get_context_data(self, **kwargs):
+        context = super(SubjectDeleteView, self).get_context_data(**kwargs)
+        context['main_page_title'] = 'Subject Delete Confirmation'
+        context['panel_name'] = 'Subjects'
+        context['panel_title'] = 'Delete Subject'
+        return context
+    
+class SubjectCombinationCreateView(LoginRequiredMixin, CreateView):
+    model = SubjectCombination
+    form_class = SubjectCombinationForm
+    template_name_suffix = '_form'
+
+    def get_context_data(self, **kwargs):
+        context = super(SubjectCombinationCreateView, self).get_context_data(**kwargs)
+        context['main_page_title'] = 'SubjectCombination Creation'
+        context['panel_name'] = 'SubjectConbinations'
+        context['panel_title'] = 'Create SubjectConbination'
+        return context
+
+class SubjectCombinationListView(LoginRequiredMixin, ListView):
+    model = SubjectCombination
+    field_list = [
+        'Class', 'Section', 'Subject'
+    ]
+    def get_context_data(self, **kwargs):
+        context = super().get_context_data(**kwargs)
+        context['main_page_title'] = 'Manage SubjectCombinations'
+        context['panel_name']   =   'SubjectCombinations'
+        context['panel_title']  =   'View SubjectCombinations Info'
+        context['field_list']   =   self.field_list
+        return context
+
+class SubjectCombinationUpdateView(LoginRequiredMixin, UpdateView):
+    model = SubjectCombination
+    template_name_suffix = '_form'
+    form_class = SubjectCombinationForm
+    success_url = reverse_lazy('subjects:subject_combination_list')
+
+class SubjectCombinationDeleteView(LoginRequiredMixin, DeleteView):
+    model = SubjectCombination
+    template_name_suffix = "_delete"
+    success_url = reverse_lazy('subjects:subject_combination_list')
+
+    def get_context_data(self, **kwargs):
+        context = super(SubjectCombinationDeleteView, self).get_context_data(**kwargs)
+        context['main_page_title'] = 'SubjectCombination Delete Confirmation'
+        context['panel_name'] = 'SubjectCombinations'
+        context['panel_title'] = 'Delete SubjectCombination'
+        return context
+Student module Models.py file
+from unittest.util import _MAX_LENGTH
+from django.db import models
+from django.urls import reverse
+from student_classes.models import StudentClass
+
+# Create your models here.
+
+class Subject(models.Model):
+    subject_name = models.CharField(max_length=100)
+    subject_code = models.CharField(max_length=100)
+    subject_creation_date = models.DateTimeField(auto_now=False, auto_now_add=True)
+    subject_update_date = models.DateTimeField(auto_now=True, auto_now_add=False)
+
+    def __str__(self):
+        return self.subject_name
+    
+    def get_absolute_url(self):
+        return reverse('subjects:subject_list')
+
+
+class SubjectCombination(models.Model):
+    select_class = models.ForeignKey(StudentClass, on_delete=models.CASCADE)
+    select_subject = models.ForeignKey(Subject, on_delete=models.CASCADE)
+
+    def get_absolute_url(self):
+        return reverse('subjects:subject_combination_list')
+
+    def __str__(self):
+        return '%s %s section-%s'%(self.select_class.class_name, self.select_class.class_semester, self.select_class.section)
+    
+Student module forms.py file
+from django.forms import ModelForm
+from django import forms
+from .models import Subject, SubjectCombination
+
+class SubjectForm(ModelForm):
+    class Meta:
+        model = Subject
+        fields = ['subject_name', 'subject_code']
+        widgets = {
+            'subject_name': forms.TextInput(attrs={'class': 'form-control'}),
+            'subject_code':  forms.TextInput(attrs={'class': 'form-control'}),
+        }
+
+class SubjectCombinationForm(ModelForm):
+    class Meta:
+        model = SubjectCombination
+        fields = ['select_class', 'select_subject']
+        widgets = {
+            'select_class': forms.Select(
+                attrs={
+                    'class': 'form-control'
+                    }
+                ),
+            'select_subject':  forms.Select(
+                attrs={
+                    'class': 'form-control'
+                    }
+                ),
+        }
+
+
+
+Student module urls.py file
+from django.urls import path
+from .views import (
+    SubjectCreateView, SubjectListView, SubjectUpdateView, SubjectDeleteView,
+    SubjectCombinationCreateView, SubjectCombinationListView, SubjectCombinationUpdateView, SubjectCombinationDeleteView
+)
+
+app_name = 'subjects'
+
+urlpatterns = [
+    path('', SubjectListView.as_view(), name='subject_list'),
+    path('create/', SubjectCreateView.as_view(), name='create_subject'),
+    path('update/<int:pk>/', SubjectUpdateView.as_view(), name='update_subject'),
+    path('delete/<int:pk>/', SubjectDeleteView.as_view(), name='delete_subject'),
+
+    # SubjectConbinations
+    path('combination/create/', SubjectCombinationCreateView.as_view(), name='create_subject_combination' ),
+    path('combination/list/', SubjectCombinationListView.as_view(), name='subject_combination_list' ),
+    path('combination/update/<int:pk>', SubjectCombinationUpdateView.as_view(), name='subject_combination_update' ),
+    path('combination/delete/<int:pk>', SubjectCombinationDeleteView.as_view(), name='subject_combination_delete' ),
+]
+

@@ -1,0 +1,38 @@
+rules_version = '2';
+
+service firebase.storage {
+  match /b/{bucket}/o {
+    match /{allPaths=**} {
+      allow read, write: if false;
+    }
+
+    function isVerifiedUser() {
+      return request.auth != null && request.auth.token.email_verified == true;
+    }
+
+    function isBootstrappedAdmin() {
+      return isVerifiedUser() && request.auth.token.email == 'abdurrahmanharbo@gmail.com';
+    }
+
+    function isValidUploadFile() {
+      return request.resource != null &&
+        request.resource.size > 0 &&
+        request.resource.size <= 10 * 1024 * 1024 &&
+        request.resource.contentType.matches('^(application/pdf|image/(jpeg|jpg|png|webp))$');
+    }
+
+    // Student Registration Admission Documents
+    // Path: student-documents/{ownerUid}/{matricSlug}/{fileName}
+    match /student-documents/{ownerUid}/{matricSlug}/{fileName} {
+      allow read: if isVerifiedUser() && (
+        request.auth.uid == ownerUid || isBootstrappedAdmin()
+      );
+      allow write: if isVerifiedUser() &&
+        request.auth.uid == ownerUid &&
+        isValidUploadFile();
+      allow delete: if isVerifiedUser() && (
+        request.auth.uid == ownerUid || isBootstrappedAdmin()
+      );
+    }
+  }
+}

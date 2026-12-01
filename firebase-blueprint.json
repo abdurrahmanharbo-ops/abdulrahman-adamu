@@ -1,0 +1,247 @@
+{
+  "entities": {
+    "AdminAccount": {
+      "title": "AdminAccount",
+      "description": "Authorized system administrator record used for role-based Firestore and Storage governance.",
+      "type": "object",
+      "properties": {
+        "uid": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$",
+          "description": "Firebase Authentication UID of the administrator."
+        },
+        "email": {
+          "type": "string",
+          "minLength": 3,
+          "maxLength": 255,
+          "description": "Verified administrator email address."
+        },
+        "role": {
+          "type": "string",
+          "enum": ["admin"],
+          "description": "Administrator privilege role."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp when the admin record was created."
+        }
+      },
+      "required": ["uid", "email", "role", "createdAt"]
+    },
+    "StudentDocumentMetadata": {
+      "title": "StudentDocumentMetadata",
+      "description": "Verified student registration document metadata stored in Firestore and backed by Firebase Storage.",
+      "type": "object",
+      "properties": {
+        "studentId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$",
+          "description": "SRMS student record identifier."
+        },
+        "matricNo": {
+          "type": "string",
+          "minLength": 3,
+          "maxLength": 64,
+          "description": "Student matriculation number."
+        },
+        "studentName": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 160,
+          "description": "Full legal name of the registering student."
+        },
+        "docType": {
+          "type": "string",
+          "enum": [
+            "primary_certificate",
+            "ssce_certificate",
+            "passport",
+            "national_id"
+          ],
+          "description": "Category of the uploaded student admission document."
+        },
+        "fileName": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 255,
+          "description": "Sanitized file name uploaded to Firebase Storage."
+        },
+        "mimeType": {
+          "type": "string",
+          "minLength": 3,
+          "maxLength": 120,
+          "description": "Validated MIME type of the uploaded file."
+        },
+        "sizeBytes": {
+          "type": "integer",
+          "description": "File size in bytes (bounded at 10 MB)."
+        },
+        "storagePath": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 512,
+          "description": "Firebase Storage bucket object path."
+        },
+        "downloadUrl": {
+          "type": "string",
+          "minLength": 8,
+          "maxLength": 2048,
+          "description": "Firebase Storage HTTPS download URL."
+        },
+        "ownerUid": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$",
+          "description": "Firebase Auth UID of the uploader."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp of initial document upload."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp of most recent document replacement."
+        }
+      },
+      "required": [
+        "studentId",
+        "matricNo",
+        "studentName",
+        "docType",
+        "fileName",
+        "mimeType",
+        "sizeBytes",
+        "storagePath",
+        "downloadUrl",
+        "ownerUid",
+        "createdAt"
+      ]
+    },
+    "SystemAuditLog": {
+      "title": "SystemAuditLog",
+      "description": "Immutable institutional audit trail recording student registrations, result uploads, and account deletions.",
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$",
+          "description": "Unique audit log entry identifier."
+        },
+        "timestamp": {
+          "type": "string",
+          "minLength": 4,
+          "maxLength": 64,
+          "description": "Human-readable ISO-like timestamp string."
+        },
+        "actorRole": {
+          "type": "string",
+          "enum": ["Owner", "HOD", "Lecturer", "Student", "System"],
+          "description": "Role of the user performing the audited action."
+        },
+        "actorName": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 160,
+          "description": "Display name of the acting user."
+        },
+        "actorIdentifier": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 160,
+          "description": "Email or matriculation number of the actor."
+        },
+        "actionType": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 80,
+          "description": "Machine-readable action label."
+        },
+        "category": {
+          "type": "string",
+          "enum": [
+            "Registration",
+            "Results",
+            "Accounts",
+            "Payments",
+            "Curriculum",
+            "System"
+          ],
+          "description": "Audit domain category."
+        },
+        "targetLabel": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 200,
+          "description": "Affected student, course, or setting label."
+        },
+        "details": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 600,
+          "description": "Detailed summary of the action."
+        },
+        "severity": {
+          "type": "string",
+          "enum": ["info", "warning", "critical"],
+          "description": "Audit severity classification."
+        },
+        "ownerUid": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$",
+          "description": "Firebase Auth UID recording this audit event."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp when audit entry was recorded."
+        }
+      },
+      "required": [
+        "id",
+        "timestamp",
+        "actorRole",
+        "actorName",
+        "actorIdentifier",
+        "actionType",
+        "category",
+        "targetLabel",
+        "details",
+        "severity",
+        "ownerUid",
+        "createdAt"
+      ]
+    }
+  },
+  "firestore": {
+    "/admins/{adminId}": {
+      "schema": {
+        "$ref": "#/entities/AdminAccount"
+      },
+      "description": "Administrator registry for RBAC verification."
+    },
+    "/studentDocuments/{docId}": {
+      "schema": {
+        "$ref": "#/entities/StudentDocumentMetadata"
+      },
+      "description": "Metadata records pointing to student registration documents stored in Firebase Storage."
+    },
+    "/auditLogs/{logId}": {
+      "schema": {
+        "$ref": "#/entities/SystemAuditLog"
+      },
+      "description": "Append-only system audit trail for institutional transparency."
+    }
+  }
+}
