@@ -6,12 +6,18 @@ import {
   FileCheck2,
   FileText,
   Image as ImageIcon,
+  LogOut,
+  RefreshCw,
   ShieldCheck,
   Trash2,
   Upload,
 } from 'lucide-react';
 import { ChangeEvent, useEffect, useState } from 'react';
-import { auth, signInWithGoogleForFirebase } from '../firebase';
+import {
+  auth,
+  signInWithGoogleForFirebase,
+  signOutFirebaseGoogle,
+} from '../firebase';
 import {
   StudentDocumentRecord,
   StudentDocumentsMap,
@@ -50,6 +56,11 @@ export function StudentDocumentUploadGrid({
 
   useEffect(() => {
     const unsub = onAuthStateChanged(auth, (user) => {
+      if (user?.email?.toLowerCase() === 'mailalletech@gmail.com') {
+        void signOutFirebaseGoogle();
+        setFirebaseUser(null);
+        return;
+      }
       setFirebaseUser(user);
     });
     return () => unsub();
@@ -67,6 +78,35 @@ export function StudentDocumentUploadGrid({
     } catch (err) {
       setAuthError(
         err instanceof Error ? err.message : 'Google sign-in popup was closed or blocked.'
+      );
+    } finally {
+      setAuthBusy(false);
+    }
+  };
+
+  const handleSwitchGoogle = async () => {
+    setAuthError(null);
+    setAuthBusy(true);
+    try {
+      await signOutFirebaseGoogle();
+      await signInWithGoogleForFirebase();
+    } catch (err) {
+      setAuthError(
+        err instanceof Error ? err.message : 'Could not switch Google account.'
+      );
+    } finally {
+      setAuthBusy(false);
+    }
+  };
+
+  const handleSignOutGoogle = async () => {
+    setAuthError(null);
+    setAuthBusy(true);
+    try {
+      await signOutFirebaseGoogle();
+    } catch (err) {
+      setAuthError(
+        err instanceof Error ? err.message : 'Could not sign out from Cloud Auth.'
       );
     } finally {
       setAuthBusy(false);
@@ -126,14 +166,34 @@ export function StudentDocumentUploadGrid({
             {uploadedCount} / {STUDENT_DOCUMENT_SPECS.length} Ready
           </span>
           {firebaseUser ? (
-            <span className="inline-flex items-center gap-1 text-[11px] font-semibold text-emerald-700">
-              <ShieldCheck className="h-3.5 w-3.5" />
-              <span>Cloud Auth: {firebaseUser.email}</span>
-            </span>
+            <div className="flex flex-wrap items-center gap-2">
+              <span className="inline-flex items-center gap-1 text-[11px] font-semibold text-emerald-700">
+                <ShieldCheck className="h-3.5 w-3.5" />
+                <span>Cloud Auth: {firebaseUser.email}</span>
+              </span>
+              <button
+                type="button"
+                onClick={() => void handleSwitchGoogle()}
+                disabled={authBusy}
+                className="inline-flex items-center gap-1 rounded-md border border-slate-300 bg-white px-2 py-1 text-[11px] font-semibold text-slate-700 hover:bg-slate-100 whitespace-nowrap shrink-0 disabled:opacity-60"
+              >
+                <RefreshCw className="h-3 w-3" />
+                <span>Switch</span>
+              </button>
+              <button
+                type="button"
+                onClick={() => void handleSignOutGoogle()}
+                disabled={authBusy}
+                className="inline-flex items-center gap-1 rounded-md border border-slate-300 bg-white px-2 py-1 text-[11px] font-semibold text-red-700 hover:bg-red-50 whitespace-nowrap shrink-0 disabled:opacity-60"
+              >
+                <LogOut className="h-3 w-3" />
+                <span>Sign Out</span>
+              </button>
+            </div>
           ) : (
             <button
               type="button"
-              onClick={handleConnectGoogle}
+              onClick={() => void handleConnectGoogle()}
               disabled={authBusy}
               className="inline-flex items-center gap-1.5 rounded-md border border-blue-200 bg-white px-2.5 py-1 text-[11px] font-semibold text-blue-700 hover:bg-blue-50 whitespace-nowrap shrink-0 disabled:opacity-60"
             >
